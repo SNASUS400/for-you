@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для тебя</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07070a;
+      color: #f5d0e6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .code-card {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      background: rgba(20, 20, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #c9cdd6;
+      backdrop-filter: blur(10px);
+    }
+    .code-top { color: #ff7eb6; margin-bottom: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="code-card">
+    <div class="code-top">bloom.py — для тебя</div>
+    <div>def bloom(t): return phrase_rose(layers=5, glow=0.6)</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    const phrase = "ДЛЯТЕБЯ";
+
+    function resize() {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    let start = performance.now();
+    function frame(now) {
+      const t = (now - start) / 1000;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w / 2;
+      const cy = h * 0.43;
+
+      ctx.fillStyle = "rgba(7, 7, 10, 0.28)";
+      ctx.fillRect(0, 0, w, h);
+
+      const bloom = Math.min(1, t / 3.5);
+      const petals = 180;
+
+      for (let i = 0; i < petals; i++) {
+        const angle = i * 2.39996 + t * 0.25; // золотой угол
+        const r = Math.sqrt(i / petals) * Math.min(w, h) * 0.34 * (0.4 + 0.6 * bloom);
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r * 0.88;
+
+        const hue = 325 + Math.sin(i * 0.2 + t) * 20;
+        const light = 45 + (i / petals) * 35;
+        ctx.fillStyle = `hsla(${hue}, 90%, ${light}%, 0.9)`;
+        ctx.font = `${10 + (i % 4) * 2}px monospace`;
+        const ch = phrase[i % phrase.length];
+        ctx.fillText(ch, x, y);
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

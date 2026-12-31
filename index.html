@@ -10,7 +10,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #040406;
+      background: #03060c;
       overflow: hidden;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
@@ -26,8 +26,8 @@
       left: 14px;
       right: 14px;
       bottom: 16px;
-      background: rgba(18, 18, 23, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(14, 18, 26, 0.92);
+      border: 1px solid rgba(110, 195, 255, 0.22);
       border-radius: 16px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
       overflow: hidden;
@@ -38,9 +38,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 9px 14px;
-      background: rgba(36, 36, 44, 0.95);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      color: #d6dae6;
+      background: rgba(26, 34, 48, 0.95);
+      border-bottom: 1px solid rgba(110, 195, 255, 0.12);
+      color: #d6e4f5;
       font-size: 12px;
     }
     .dots { display: flex; gap: 6px; }
@@ -52,14 +52,14 @@
       padding: 12px 14px;
       font-size: 11.5px;
       line-height: 1.55;
-      color: #c8d0e0;
+      color: #c8dcf0;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .kw { color: #ff79c6; }
-    .fn { color: #8be9fd; }
-    .str { color: #f1fa8c; }
-    .num { color: #bd93f9; }
+    .kw { color: #5cc8ff; }
+    .fn { color: #8ce9ff; }
+    .str { color: #a5f3fc; }
+    .num { color: #7aa2f7; }
   </style>
 </head>
 <body class="notranslate">
@@ -99,7 +99,6 @@
       const r = Math.hypot(nx, ny);
       const a = Math.atan2(ny, nx) + t * 0.22;
 
-      // Мягкие слои лепестков без острых углов
       const p1 = 0.5 + 0.5 * Math.cos(a * 5 + Math.sin(r * 7) * 0.7);
       const p2 = 0.5 + 0.5 * Math.cos(a * 7 - r * 5.5 + 1.1);
       const p3 = 0.5 + 0.5 * Math.cos(a * 3 + r * 9 - 0.6);
@@ -133,17 +132,16 @@
       const cx = w * 0.5;
       const cy = h * 0.40;
 
-      ctx.fillStyle = "#040406";
+      ctx.fillStyle = "#03060c";
       ctx.fillRect(0, 0, w, h);
 
       const bloom = smoothstep(0.2, 3.6, t);
       const fadeOut = t > 12.5 ? 1 - smoothstep(12.5, 15.5, t) : 1;
 
-      // Мягкое свечение под бутоном
       const glowR = Math.min(w, h) * 0.42 * (0.6 + 0.4 * bloom);
       const grad = ctx.createRadialGradient(cx, cy, glowR * 0.05, cx, cy, glowR);
-      grad.addColorStop(0, `rgba(255, 110, 175, ${0.28 * bloom * fadeOut})`);
-      grad.addColorStop(0.55, `rgba(195, 32, 105, ${0.12 * bloom * fadeOut})`);
+      grad.addColorStop(0, `rgba(90, 195, 255, ${0.28 * bloom * fadeOut})`);
+      grad.addColorStop(0.55, `rgba(25, 105, 225, ${0.14 * bloom * fadeOut})`);
       grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -172,9 +170,9 @@
           if (mask <= 0.04) continue;
 
           const ch = word[(cIdx + rIdx * 2) % word.length];
-          const hue = 335 + r * 22;
-          const sat = 92;
-          const lum = Math.min(88, 26 + light * 48);
+          const hue = 205 + r * 24;
+          const sat = 94;
+          const lum = Math.min(90, 30 + light * 48);
           const alpha = Math.min(0.98, mask * (0.35 + light * 0.62) * fadeOut);
 
           ctx.fillStyle = `hsla(${hue}, ${sat}%, ${lum}%, ${alpha})`;
